@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Area51 MultiDimmer</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+  <div class="vignette"></div>
+
+  <div class="wrap">
+    <div class="topTiny">(C)2026 MrMatzo · dual PWM dimmer · compact terminal edition</div>
+
+    <div class="grid">
+      <section class="card compact">
+        <div class="statusBar">
+          <div class="row center compactRow">
+            <div id="ledDot" class="dot off"></div>
+            <div><b>Indicator:</b> <span id="ledTxt">...</span></div>
+          </div>
+          <div class="tiny center monoLine">
+            <span><b>Mode</b> <span id="uiMode">...</span></span>
+            <span class="sep">|</span>
+            <span><b>IP</b> <span id="uiIP">...</span></span>
+            <span class="sep">|</span>
+            <span><b>RSSI</b> <span id="uiRSSI">...</span></span>
+          </div>
+          <div class="tiny center monoLine">
+            <span><b>Source</b> <span id="uiSrc">...</span></span>
+            <span class="sep">|</span>
+            <span><b>Error</b> <span id="uiErr">...</span></span>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="chanHead">
+          <h3 class="h3">12V Channel 1 <span class="muted">D5</span></h3>
+          <div class="pctBadge"><span id="lvl1Txt">0</span>%</div>
+        </div>
+        <div class="sliderWrap short"><input id="ch1" type="range" min="0" max="100" value="0"></div>
+        <div class="btnRow compactBtns">
+          <button data-set="ch1" data-val="0">Off</button>
+          <button data-set="ch1" data-val="20">20%</button>
+          <button data-set="ch1" data-val="50">50%</button>
+          <button data-set="ch1" data-val="100">100%</button>
+        </div>
+
+        <div class="chanHead">
+          <h3 class="h3">24V Channel 2 <span class="muted">D6</span></h3>
+          <div class="pctBadge"><span id="lvl2Txt">0</span>%</div>
+        </div>
+        <div class="sliderWrap short"><input id="ch2" type="range" min="0" max="100" value="0"></div>
+        <div class="btnRow compactBtns">
+          <button data-set="ch2" data-val="0">Off</button>
+          <button data-set="ch2" data-val="20">20%</button>
+          <button data-set="ch2" data-val="50">50%</button>
+          <button data-set="ch2" data-val="100">100%</button>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="row center compactRow">
+          <button id="invertBtn" class="small">Light mode</button>
+          <button id="starsBtn" class="small">Stars: On</button>
+          <button id="resetWifiBtn" class="danger small">Reset Wi‑Fi</button>
+        </div>
+      </section>
+
+      <section class="card compact sideCard">
+        <h3 class="h3 center">Indicator control</h3>
+
+        <div class="legendBox tiny">
+          <div><b>Low</b> = dim status light</div>
+          <div><b>Med</b> = normal indoor level</div>
+          <div><b>High</b> = brightest indicator level</div>
+        </div>
+
+        <div class="row center compactRow">
+          <div id="sbDot" class="dot off"></div>
+          <select id="sbColor" class="small controlWide">
+            <option value="off">Off</option>
+            <option value="red">Red</option>
+            <option value="green">Green</option>
+            <option value="blue">Blue</option>
+          </select>
+          <select id="sbLevel" class="small controlWide">
+            <option value="low">Low</option>
+            <option value="med">Med</option>
+            <option value="high" selected>High</option>
+          </select>
+        </div>
+
+        <div class="row center compactRow">
+          <label class="tiny"><input id="sbBlink" type="checkbox"> Blink</label>
+          <span class="tiny muted">D0 = red · D1 = green · D3 = blue</span>
+        </div>
+
+        <div class="tiny sliderLabel">Blink speed: <span id="sbSpeedTxt">450</span> ms</div>
+        <div class="sliderWrap mini"><input id="sbSpeed" type="range" min="80" max="2000" value="450"></div>
+
+        <div class="hr"></div>
+
+        <h3 class="h3 center">Music</h3>
+        <div class="row center compactRow">
+          <button id="musicBtn" class="primary small">Start music</button>
+          <span class="tiny">State: <span id="musicState">stopped</span></span>
+        </div>
+        <div class="tiny sliderLabel">Volume: <span id="volTxt">55</span>%</div>
+        <div class="sliderWrap mini"><input id="vol" type="range" min="0" max="100" value="55"></div>
+        <div class="tiny center muted">Music does not start automatically.</div>
+      </section>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

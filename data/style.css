@@ -1,0 +1,99 @@
+html,body{height:100%}
+body{
+  margin:0;
+  background:#f5eddd;
+  color:#2b1f14;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  overflow-x:hidden;
+}
+.wrap{max-width:980px;margin:16px auto;padding:0 12px;box-sizing:border-box;position:relative;z-index:2}
+.topTiny{font-size:12px;opacity:.72;margin:4px 0 8px 0;text-align:center;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:10px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.card{
+  background:rgba(244,233,214,.88);
+  border:1px solid rgba(77,55,35,.20);
+  border-radius:14px;
+  padding:10px 12px;
+  box-shadow:0 12px 28px rgba(60,35,10,.11);
+  backdrop-filter:blur(3px)
+}
+.sideCard{padding-top:8px}
+.compactRow{gap:8px}
+.statusBar{display:grid;gap:4px}
+.chanHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.h3{margin:6px 0 6px 0;font-size:15px;text-align:left}
+.center{text-align:center}
+.muted{opacity:.76}
+.sep{opacity:.55;margin:0 6px}
+.monoLine{white-space:normal}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.row.center{justify-content:center}
+.hr{height:1px;background:rgba(77,55,35,.16);margin:10px 0}
+button,input,select{font-size:13px;font-family:inherit}
+button{
+  padding:7px 10px;
+  border-radius:9px;
+  border:1px solid rgba(77,55,35,.24);
+  background:#efe2c8;
+  color:#2b1f14;
+  cursor:pointer;
+}
+button.small{padding:6px 9px}
+button.primary{font-weight:700}
+button.danger{border-color:rgba(135,30,30,.34)}
+input,select{
+  border-radius:9px;
+  border:1px solid rgba(77,55,35,.22);
+  background:#fbf7ef;
+  color:#2b1f14;
+  padding:7px 10px;
+}
+input[type=range]{width:100%;accent-color:#8a6842}
+.sliderWrap{max-width:340px;width:100%;margin:0 auto}
+.sliderWrap.short{max-width:300px}
+.sliderWrap.mini{max-width:220px}
+.sliderLabel{margin:3px 0 5px 0;text-align:center}
+.btnRow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:7px 0 10px}
+.compactBtns button{min-width:58px}
+.tiny{font-size:12px;opacity:.84}
+.legendBox{
+  border:1px solid rgba(77,55,35,.16);
+  border-radius:10px;
+  background:rgba(255,252,246,.55);
+  padding:8px 10px;
+  display:grid;
+  gap:3px;
+  margin-bottom:8px
+}
+.pctBadge{
+  min-width:54px;
+  text-align:center;
+  padding:4px 8px;
+  border:1px solid rgba(77,55,35,.20);
+  border-radius:999px;
+  background:rgba(255,249,239,.7)
+}
+.controlWide{min-width:92px}
+.dot{
+  width:14px;height:14px;border-radius:4px;
+  border:1px solid rgba(0,0,0,.20);
+  box-shadow:0 0 8px rgba(0,0,0,.10)
+}
+.dot.red{background:rgba(190,70,55,.92)}
+.dot.green{background:rgba(115,145,70,.92)}
+.dot.blue{background:rgba(85,105,150,.92)}
+.dot.off{background:rgba(0,0,0,.12)}
+.dot.pulse{animation:dotPulse .35s ease-out 1}
+@keyframes dotPulse{0%{transform:scale(1)}60%{transform:scale(1.45)}100%{transform:scale(1)}}
+.blinkSoft{animation:blinkSoft 1.0s ease-in-out infinite}
+@keyframes blinkSoft{0%,100%{opacity:1}50%{opacity:.18}}
+#starCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;display:block}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(1200px 700px at 50% 25%, rgba(0,0,0,0) 42%, rgba(72,45,20,.16) 100%)}
+body.inv{background:#1b140f;color:#eadbc5}
+body.inv .card{background:rgba(43,30,20,.84);border:1px solid rgba(225,200,160,.14);box-shadow:0 12px 34px rgba(0,0,0,.42)}
+body.inv button{background:rgba(74,54,35,.90);color:#eadbc5;border:1px solid rgba(230,205,168,.16)}
+body.inv input,body.inv select{background:#2a1d15;color:#eadbc5;border:1px solid rgba(230,205,168,.16)}
+body.inv .hr{background:rgba(230,205,168,.13)}
+body.inv .legendBox, body.inv .pctBadge{background:rgba(69,50,34,.50);border-color:rgba(230,205,168,.12)}
+body.inv .vignette{background:radial-gradient(1200px 700px at 50% 25%, rgba(0,0,0,0) 36%, rgba(0,0,0,.45) 100%)}

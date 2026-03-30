@@ -1,0 +1,27 @@
+# ===== PlatformIO / VS Code =====
+.pio/
+.vscode/
+
+# ===== Build files =====
+build/
+*.bin
+*.elf
+*.map
+*.o
+
+# ===== Arduino temp =====
+*.tmp
+
+# ===== Logs =====
+*.log
+
+# ===== OS junk =====
+.DS_Store
+Thumbs.db
+
+# ===== Secrets (viktigt!) =====
+secrets.h
+wifi_config.h
+
+# ===== Optional: compressed web files =====
+data/*.gz

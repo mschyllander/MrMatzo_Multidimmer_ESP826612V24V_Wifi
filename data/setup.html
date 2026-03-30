@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>area51 setup</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topTiny">(C)2026 MrMatzo</div>
+  <h2>WiFi setup</h2>
+
+  <div class="card">
+    <p class="tiny">Välj WiFi, skriv lösenord, spara – ESP startar om och går till STA-läge.</p>
+
+    <div class="smallRow">
+      <button id="scanBtn" type="button">Skanna WiFi</button>
+    </div>
+
+    <label class="tiny">SSID</label>
+    <select id="ssidSel"></select>
+
+    <label class="tiny" style="margin-top:10px;">Lösenord</label>
+    <input id="passInp" type="password" placeholder="(tomt om öppet nät)">
+
+    <div class="smallRow" style="margin-top:12px;">
+      <button id="saveBtn" class="primary" type="button">Spara</button>
+    </div>
+
+    <p id="msg" class="tiny" style="margin-top:10px;"></p>
+  </div>
+</div>
+
+<script>
+const ssidSel=document.getElementById('ssidSel');
+const passInp=document.getElementById('passInp');
+const msg=document.getElementById('msg');
+
+async function scan(){
+  msg.textContent='Skannar...';
+  try{
+    const r=await fetch('/api/wifiscan',{cache:'no-store'});
+    const st=await r.json();
+    ssidSel.innerHTML='';
+    if(!st.ok){ msg.textContent='Scan error'; return; }
+    const nets=st.nets||[];
+    if(!nets.length){
+      ssidSel.innerHTML='<option value="">(Inga hittade än – försök igen)</option>';
+      msg.textContent='Klar.';
+      return;
+    }
+    nets.sort((a,b)=> (b.rssi||0)-(a.rssi||0));
+    for(const n of nets){
+      const o=document.createElement('option');
+      o.value=n.ssid;
+      o.textContent=`${n.ssid} (${n.rssi} dBm${n.open? ', OPEN': ''})`;
+      ssidSel.appendChild(o);
+    }
+    msg.textContent='Klar.';
+  }catch(e){ msg.textContent='Scan failed'; }
+}
+
+async function save(){
+  const ssid=ssidSel.value||'';
+  const pass=passInp.value||'';
+  if(!ssid){ msg.textContent='Välj SSID'; return; }
+  msg.textContent='Sparar...';
+  try{
+    const r=await fetch('/api/wifisave',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ssid, pass})
+    });
+    const st=await r.json();
+    msg.textContent = st.ok ? 'Sparat – startar om...' : 'Fel: kunde ej spara';
+  }catch(e){ msg.textContent='Save failed'; }
+}
+
+document.getElementById('scanBtn').addEventListener('click', scan);
+document.getElementById('saveBtn').addEventListener('click', save);
+scan();
+</script>
+</body></html>
