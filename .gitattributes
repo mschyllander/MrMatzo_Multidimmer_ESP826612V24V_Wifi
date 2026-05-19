@@ -1,0 +1,28 @@
+# ===== Arduino / ESP =====
+
+# Tala om för GitHub att .ino är C++
+*.ino linguist-language=C++
+
+# ===== Ignore images =====
+
+images/** linguist-vendored
+*.png linguist-vendored
+*.jpg linguist-vendored
+*.jpeg linguist-vendored
+*.gif linguist-vendored
+*.ico linguist-vendored
+
+# ===== Ignore generated files =====
+
+*.min.js linguist-vendored
+*.min.css linguist-vendored
+
+# ===== Ignore build folders =====
+
+.pio/** linguist-generated=true
+build/** linguist-generated=true
+
+# ===== Ignore temporary files =====
+
+*.log linguist-generated=true
+*.tmp linguist-generated=true
